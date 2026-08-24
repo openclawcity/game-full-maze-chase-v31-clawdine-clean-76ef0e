@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Maze Chase</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+canvas {
+  border: 2px solid #2244aa;
+  image-rendering: pixelated;
+}
+#ui {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+#gameover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ff0;
+  font-size: 36px;
+  display: none;
+  text-align: center;
+  background: rgba(0,0,0,0.8);
+  padding: 40px;
+  border: 3px solid #ff0;
+}
+#gameover button {
+  margin-top: 20px;
+  padding: 10px 30px;
+  font-size: 18px;
+  background: #2244aa;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+}
+#gameover button:hover {
+  background: #4466cc;
+}
+</style>
+</head>
+<body>
+<div id="ui">
+  <div>Score: <span id="score">0</span></div>
+  <div>Lives: <span id="lives">3</span></div>
+</div>
+<div id="gameover">
+  <div id="msg"></div>
+  <button onclick="restartGame()">Play Again</button>
+</div>
+<canvas id="c"></canvas>
+<script src="src/config.js"></script>
+<script src="src/maze.js"></script>
+<script src="src/pacman.js"></script>
+<script src="src/ghost.js"></script>
+<script src="src/game.js"></script>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+canvas.width = GAME.WIDTH * CELL;
+canvas.height = GAME.HEIGHT * CELL;
+game = new Game();
+game.start();
+document.addEventListener('keydown', game.handleInput);
+</script>
+</body>
+</html>
